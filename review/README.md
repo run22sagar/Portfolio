@@ -7,11 +7,13 @@ From the repository root, run `python -m http.server 4178 --bind 127.0.0.1` and 
 | Desktop, 1440 × 960 | [Desktop screenshot](desktop.png) | [Project previews](desktop-work.png) |
 | Phone, 390 × 844 | [Phone screenshot](phone.png) | [Project previews](phone-work.png) |
 
+[Watch the portrait reveal, scroll sequence, and excerpt reader](interactions.webp). This short recording comes from the running desktop site.
+
 ## Source and design
 
 The audit started with `master` at `bc2c148`, the homepage, its linked pages, the template CSS and JavaScript, and the files in `assets/img`. The original site switched between hidden sections, opened projects in lightboxes, and rotated the job title. The redesign gives technical writing a permanent place in the headline and makes every sample accessible through an ordinary link.
 
-The desktop and mobile reference review covered the introduction, native scrolling through the product demonstration, and the PIMA case-study preview. The portfolio adapts the progression from a prominent statement to tangible work. A hand-operated document preview and small pointer movements give visitors time to read at their own pace. [Bonanza Studios](https://www.bonanza-studios.com/)
+The desktop and mobile reference review covered the introduction, native scrolling through the product demonstration, and the PIMA case-study preview. The portfolio adapts the progression from a prominent statement to tangible work. The opening portrait uses a halftone print made from Sagar’s original photograph. A movable lens reveals the photograph. In the reading room, native scrolling opens the cover and changes projects. The progress rail jumps to any chapter, and Look inside opens a topic-based excerpt reader. The archive previews a project on hover or keyboard focus. On smaller screens and with reduced motion enabled, projects appear in reading order. A floating navigation bar follows the visitor throughout the portfolio. [Bonanza Studios](https://www.bonanza-studios.com/)
 
 | Source material | Portfolio treatment |
 | --- | --- |
@@ -32,6 +34,6 @@ The desktop and mobile reference review covered the introduction, native scrolli
 
 ## Verification
 
-Ran the homepage and all 13 linked project pages in Chromium-based Microsoft Edge at 1440, 768, 390, and 320 CSS pixels. Checked additional homepage widths through 1920 pixels. The checks covered internal navigation, document headers and downloads, original-image responses, contact URI targets, social and project URLs, visible keyboard focus, the skip link, sample paging, touch taps, pointer movement, native disclosures, reduced motion, and core navigation with JavaScript disabled.
+Ran the homepage and all 13 project pages in Microsoft Edge at 1440, 768, 390, and 320 CSS pixels. Also checked homepage layouts between 320 and 1920 pixels and the reading room at 200% text size. The checks covered native wheel scrolling, chapter jumps, shared chapter URLs, pointer and touch portrait reveals, keyboard navigation, excerpt switching, PDFs, original images, contact links, and archive previews. Navigation, project links, and profile disclosures also worked with JavaScript disabled.
 
-The automated WCAG A/AA checks found no violations on the homepage, the user guide page, or the case study page. The checked pages produced no missing-asset responses or browser console errors. On a fresh desktop load the browser requested about 398 KB, including fonts and nearby lazy-loaded project images. PDFs load on demand.
+The four samples expose eleven selectable excerpts. All loaded successfully. Automated WCAG A/AA checks covered the desktop and phone readers, the user guide page, and the case study page. Those checks reported no violations. The tested pages produced no horizontal overflow, missing-asset responses, or browser console errors. Full PDFs load on demand.
