@@ -7,13 +7,15 @@ From the repository root, run `python -m http.server 4178 --bind 127.0.0.1` and 
 | Desktop, 1440 × 960 | [Desktop screenshot](desktop.png) | [Project previews](desktop-work.png) |
 | Phone, 390 × 844 | [Phone screenshot](phone.png) | [Project previews](phone-work.png) |
 
-[Watch the portrait reveal, scroll sequence, and excerpt reader](interactions.webp). This short recording comes from the running desktop site.
+[Watch the pen-nib entrance, interactive displays, and project drawer](interactions.webp). This short recording comes from the running desktop site.
 
 ## Source and design
 
 The audit started with `master` at `bc2c148`, the homepage, its linked pages, the template CSS and JavaScript, and the files in `assets/img`. The original site switched between hidden sections, opened projects in lightboxes, and rotated the job title. The redesign gives technical writing a permanent place in the headline and makes every sample accessible through an ordinary link.
 
-The desktop and mobile reference review covered the introduction, native scrolling through the product demonstration, and the PIMA case-study preview. The portfolio adapts the progression from a prominent statement to tangible work. The opening portrait uses a halftone print made from Sagar’s original photograph. A movable lens reveals the photograph. In the reading room, native scrolling opens the cover and changes projects. The progress rail jumps to any chapter, and Look inside opens a topic-based excerpt reader. The archive previews a project on hover or keyboard focus. On smaller screens and with reduced motion enabled, projects appear in reading order. A floating navigation bar follows the visitor throughout the portfolio. [Bonanza Studios](https://www.bonanza-studios.com/)
+The opening scene places a brass pen nib engraved with Sagar’s initials inside a dotted passage. Pointer movement shifts the viewpoint, and native scrolling moves the camera through the illuminated frames. The three instrument keys lead to examples from the HR guide, image-captioning whitepaper, and DWIT News case study. Their display changes from initials to diagrams on hover or keyboard focus. A larger display draws each example as the visitor scrolls. The compact dock opens a project browser with previews from the original documents. These interactions adapt the tunnel, display hardware, and expandable navigation in Sagar’s selected references. [Bonanza Studios](https://www.bonanza-studios.com/)
+
+The reading room contains four projects and eleven selectable excerpts. The About section includes an interactive halftone made from Sagar’s original photograph. Reduced motion uses a stationary entrance and full-height document flow. The JavaScript-free layout includes an entrance poster, native project links, and the original downloads.
 
 | Source material | Portfolio treatment |
 | --- | --- |
@@ -36,4 +38,4 @@ The desktop and mobile reference review covered the introduction, native scrolli
 
 Ran the homepage and all 13 project pages in Microsoft Edge at 1440, 768, 390, and 320 CSS pixels. Also checked homepage layouts between 320 and 1920 pixels and the reading room at 200% text size. The checks covered native wheel scrolling, chapter jumps, shared chapter URLs, pointer and touch portrait reveals, keyboard navigation, excerpt switching, PDFs, original images, contact links, and archive previews. Navigation, project links, and profile disclosures also worked with JavaScript disabled.
 
-The four samples expose eleven selectable excerpts. All loaded successfully. Automated WCAG A/AA checks covered the desktop and phone readers, the user guide page, and the case study page. Those checks reported no violations. The tested pages produced no horizontal overflow, missing-asset responses, or browser console errors. Full PDFs load on demand.
+The four samples expose eleven selectable excerpts. All loaded successfully. Automated WCAG A/AA checks covered the desktop and phone readers, the user guide page, and the case study page. Those checks reported no violations. The tested pages produced no horizontal overflow, missing-asset responses, or browser console errors. Full PDFs load on demand. The latest checks also exercised the camera, all three practice anchors, keyboard and touch selection in the project drawer, Escape-to-close, project-to-project navigation, and the static entrance fallback.

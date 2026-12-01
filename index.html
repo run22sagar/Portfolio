@@ -21,7 +21,9 @@
     />
     <link rel="icon" href="assets/img/favicon.jpg" />
     <link rel="stylesheet" href="assets/css/portfolio.css" />
+    <link rel="stylesheet" href="assets/css/studio.css" />
     <script src="assets/js/portfolio.js" defer></script>
+    <script src="assets/js/studio.js" defer></script>
   </head>
   <body class="home">
     <a class="skip" href="#main">Skip to content</a>
@@ -49,50 +51,146 @@
       ><a href="#contact" data-to="contact">Contact</a>
     </nav>
     <main id="main">
-      <section class="opening" aria-labelledby="name">
-        <div class="wrap opening-grid">
-          <div class="opening-copy">
-            <p class="kicker">
-              <span class="ink-line"></span>Technical writer &amp; editor
-            </p>
-            <h1 id="name">Sagar<br />Shrestha<span>.</span></h1>
-            <p class="opening-lede">
-              I write the guide you open when the software stops making sense.
-            </p>
+      <section class="studio-entrance" aria-labelledby="name">
+        <div class="studio-pin">
+          <noscript
+            ><img
+              class="studio-still"
+              src="assets/previews/studio-poster.webp"
+              alt="" /></noscript
+          ><canvas class="tunnel" aria-hidden="true"></canvas>
+          <div class="studio-copy">
+            <p class="studio-byline">Sagar Shrestha · Toronto</p>
+            <h1 id="name">
+              Technical writing<br /><em>with a designer’s eye.</em>
+            </h1>
             <a class="button" href="#portfolio">View selected work</a>
           </div>
-          <figure class="portrait-study">
-            <div class="print-field">
-              <div class="print-image">
-                <img
-                  class="ink-photo"
-                  src="assets/previews/portrait-ink.webp"
-                  alt="Halftone portrait of Sagar Shrestha"
-                  width="730"
-                  height="876"
-                  fetchpriority="high"
-                /><img
-                  class="clear-photo"
-                  src="assets/previews/portrait-photo.webp"
+        </div>
+      </section>
+      <section class="craft" id="craft">
+        <div class="wrap">
+          <p class="kicker"><span class="ink-line"></span> My practice</p>
+          <h2>
+            Inside the work.<br /><span
+              >Three decisions behind the samples.</span
+            >
+          </h2>
+          <div class="craft-deck">
+            <a class="craft-key" href="#bench-structure"
+              ><div class="instrument" aria-hidden="true">
+                <div class="phosphor">
+                  <b>S</b><canvas data-pixels="structure"></canvas>
+                </div>
+                <div class="instrument-edge"><i></i><span></span></div>
+              </div>
+              <h3>Structure</h3>
+              <p>Give each task a starting point.</p></a
+            ><a class="craft-key" href="#bench-explain"
+              ><div class="instrument" aria-hidden="true">
+                <div class="phosphor">
+                  <b>E</b><canvas data-pixels="explain"></canvas>
+                </div>
+                <div class="instrument-edge"><i></i><span></span></div>
+              </div>
+              <h3>Explain</h3>
+              <p>Make the mechanism visible.</p></a
+            ><a class="craft-key" href="#bench-design"
+              ><div class="instrument" aria-hidden="true">
+                <div class="phosphor">
+                  <b>D</b><canvas data-pixels="design"></canvas>
+                </div>
+                <div class="instrument-edge"><i></i><span></span></div>
+              </div>
+              <h3>Design</h3>
+              <p>Draw the reader’s route.</p></a
+            >
+            <aside class="craft-note">
+              <p>
+                My work connects technical writing, software, and interface
+                design.
+              </p>
+              <a href="#about"
+                ><img
+                  src="assets/previews/sagar.webp"
+                  width="38"
+                  height="38"
                   alt=""
-                  width="730"
-                  height="876"
-                /><span class="lens-ring" aria-hidden="true"></span>
+                  loading="lazy"
+                />About me</a
+              >
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="workbench" aria-label="Decisions behind the samples">
+        <div class="bench-layout wrap">
+          <div class="bench-stories">
+            <article
+              id="bench-structure"
+              class="bench-step"
+              data-mode="structure"
+            >
+              <p class="kicker">
+                <span class="ink-line"></span>Structure / Deerwalk Resource
+                Manager
+              </p>
+              <h2>Give each task a starting point.</h2>
+              <p>
+                The guide introduces employee, manager, and HR roles before
+                walking through attendance and employee setup.
+              </p>
+              <a
+                class="text-link"
+                href="assets/img/portfolio/userguide.pdf#page=8"
+                >See the roles page</a
+              >
+            </article>
+            <article id="bench-explain" class="bench-step" data-mode="explain">
+              <p class="kicker">
+                <span class="ink-line"></span>Explain / Bridging the Visual
+                Divide
+              </p>
+              <h2>Make the mechanism visible.</h2>
+              <p>
+                The whitepaper follows an image through a convolutional network
+                and into a language model that generates a caption.
+              </p>
+              <a
+                class="text-link"
+                href="assets/img/portfolio/Whitepaper.pdf#page=8"
+                >See the architecture</a
+              >
+            </article>
+            <article id="bench-design" class="bench-step" data-mode="design">
+              <p class="kicker">
+                <span class="ink-line"></span>Design / DWIT News
+              </p>
+              <h2>Draw the reader’s route.</h2>
+              <p>
+                The case study maps how a reader moves between stories,
+                categories, saved articles, and account settings.
+              </p>
+              <a class="text-link" href="assets/img/portfolio/dwitcase.pdf"
+                >Open the design study</a
+              >
+            </article>
+          </div>
+          <div class="bench-sticky">
+            <div class="bench-theater">
+              <div class="instrument" aria-hidden="true">
+                <div class="phosphor">
+                  <b>S</b><canvas data-pixels="bench"></canvas>
+                </div>
+                <div class="instrument-edge"><i></i><span></span></div>
               </div>
-              <span class="registration left" aria-hidden="true"></span
-              ><span class="registration right" aria-hidden="true"></span>
             </div>
-            <figcaption>
-              <span class="print-caption">Portrait study</span>
-              <div class="print-switch" hidden>
-                <button type="button" aria-pressed="true" data-print="ink">
-                  Halftone</button
-                ><button type="button" aria-pressed="false" data-print="photo">
-                  Photo
-                </button>
-              </div>
-            </figcaption>
-          </figure>
+            <nav class="bench-nav" aria-label="Practice examples">
+              <a href="#bench-structure">Structure</a
+              ><a href="#bench-explain">Explain</a
+              ><a href="#bench-design">Design</a>
+            </nav>
+          </div>
         </div>
       </section>
       <section class="reading-room" id="portfolio" aria-label="Selected work">
@@ -642,15 +740,42 @@
       <section class="profile" id="about">
         <div class="wrap">
           <div class="profile-intro">
-            <div class="portrait">
-              <img
-                class=""
-                src="assets/previews/sagar.webp"
-                alt="Sagar Shrestha giving a presentation"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+            <figure class="portrait-study">
+              <div class="print-field">
+                <div class="print-image">
+                  <img
+                    class="ink-photo"
+                    src="assets/previews/portrait-ink.webp"
+                    alt="Halftone portrait of Sagar Shrestha"
+                    width="730"
+                    height="876"
+                    loading="lazy"
+                  /><img
+                    class="clear-photo"
+                    src="assets/previews/portrait-photo.webp"
+                    alt=""
+                    width="730"
+                    height="876"
+                  /><span class="lens-ring" aria-hidden="true"></span>
+                </div>
+                <span class="registration left" aria-hidden="true"></span
+                ><span class="registration right" aria-hidden="true"></span>
+              </div>
+              <figcaption>
+                <span class="print-caption">Portrait study</span>
+                <div class="print-switch" hidden>
+                  <button type="button" aria-pressed="true" data-print="ink">
+                    Halftone</button
+                  ><button
+                    type="button"
+                    aria-pressed="false"
+                    data-print="photo"
+                  >
+                    Photo
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
             <div>
               <p class="label"><span class="rule"></span> About</p>
               <h2>Behind the <em>work.</em></h2>
