@@ -82,7 +82,7 @@
   .studio-copy {
     transform: translateY(calc(var(--exit, 0) * 100px))
       scale(calc(1 - var(--exit, 0) * 0.22));
-    opacity: clamp(0, calc(1 - var(--exit, 0) * 2.3), 1);
+    opacity: clamp(0, calc(1 - var(--exit, 0) * 3.7), 1);
   }
   .studio-copy:focus-within {
     transform: none;
@@ -719,7 +719,7 @@
     opacity: var(--portal-opacity, 0);
   }
   .studio-entrance.has-camera + .craft[data-opening] {
-    clip-path: inset(0 0 max(0px, calc(100% - var(--aperture, 100svh))) round var(--rim, 0px));
+    clip-path: inset(var(--shutter, 0px) 0 max(0px, calc(100% - var(--aperture, 100svh) + var(--shutter, 0px))) round var(--rim, 0px));
   }
   .studio-entrance.has-camera + .craft[data-concealed] {
     pointer-events: none;

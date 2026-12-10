@@ -105,43 +105,15 @@ function setupTunnel(section) {
     ty = 0,
     frame = 0,
     visible = true;
-  function render() {
-    frame = 0;
-    const rect = section.getBoundingClientRect();
-    if (!visible) return;
-    const p = motion.matches
-      ? clamp(-rect.top / Math.max(1, rect.height - h), 0, 1)
-      : 0;
-    const entrance = motion.matches
-      ? clamp((performance.now() - enteredAt) / 950, 0, 1)
-      : 1;
-    const settle = Math.pow(1 - entrance, 3);
-    px += (tx - px) * 0.2;
-    py += (ty - py) * 0.2;
-    const cx = w * (0.5 + px * 0.036),
-      cy = h * (0.32 + p * 0.17 + py * 0.028);
-    const unit = Math.min(w * 0.81, h * 1.12),
-      travel = p * 2.4;
-    if (portal.matches) {
-      // Project the real section into the copper gate, then release it into normal flow.
-      const t = clamp((p - 0.18) / 0.82, 0, 1);
-      const ease = t * t * (3 - 2 * t);
-      const depth = 4.35 - travel;
-      const gateWidth = 2 * unit * 1.08 / depth;
-      const gateHeight = 2 * unit * 0.74 / depth;
-      const fit = gateWidth / w;
-      const scale = fit + (1 - fit) * ease;
-      const x = (cx - w * fit / 2) * (1 - ease);
-      const y = (cy - gateHeight / 2) * (1 - ease);
-      const aperture = (gateHeight * (1 - ease) + h * ease) / scale;
-      practice.style.setProperty("--aperture", aperture + "px");
-      practice.style.setProperty("--rim", (1 - ease) * gateHeight * 0.044 / scale + "px");
-      practice.toggleAttribute("data-concealed", t === 0);
-      practice.style.setProperty("--portal-transform", p >= 1 ? "none" :
-        `translate(${x}px, ${y - (rect.bottom - h)}px) scale(${scale})`);
-      practice.style.setProperty("--portal-opacity", clamp(t * 7, 0, 1));
-      practice.toggleAttribute("data-opening", p < 1);
-    }
+  const walls = document.createElement("canvas");
+  // Rasterize the perforated walls once per size. Only the camera moves on scroll.
+  function paintWalls(dpr) {
+    walls.width = canvas.width;
+    walls.height = canvas.height;
+    const ctx = walls.getContext("2d", { alpha: false });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cx = w * 0.5, cy = h * 0.32;
+    const unit = Math.min(w * 0.81, h * 1.12);
     ctx.fillStyle = "#080e10";
     ctx.fillRect(0, 0, w, h);
     const haze = ctx.createRadialGradient(cx, cy, 0, cx, cy, unit * 0.9);
@@ -153,7 +125,7 @@ function setupTunnel(section) {
     ctx.fillRect(0, 0, w, h);
     const rw = 1.08,
       rh = 0.74,
-      end = 8 - travel;
+      end = 8;
     const halfW = (unit * rw) / end,
       halfH = (unit * rh) / end;
     // Give each wall its own exposure; its outer edge shares the same vanishing point.
@@ -184,13 +156,13 @@ function setupTunnel(section) {
     ctx.fill();
     // Project evenly spaced physical perforations onto four receding walls.
     for (let row = 0; row < 116; row++) {
-      const z = 0.47 + row * 0.066 - travel;
+      const z = 0.47 + row * 0.066;
       if (z < 0.45 || z > end) continue;
       const a = (unit * rw) / z,
         b = (unit * rh) / z;
       const shade = Math.max(
-        Math.exp(-Math.pow((z + travel - 2.55) / 0.59, 2)),
-        p * Math.exp(-Math.pow((z + travel - 4.35) / 0.55, 2)),
+        Math.exp(-Math.pow((z - 2.55) / 0.59, 2)),
+        0.5 * Math.exp(-Math.pow((z - 4.35) / 0.55, 2)),
       );
       const r = clamp((unit / z) * 0.0054, 0.76, 5.2);
       ctx.fillStyle = `rgba(${Math.round(110 + 140 * shade)},${Math.round(151 + 25 * shade)},${Math.round(151 - 46 * shade)},${0.26 + 0.44 * shade})`;
@@ -217,11 +189,11 @@ function setupTunnel(section) {
     }
     for (const [depth, hot] of [
       [6.1, 0],
-      [4.35, clamp((p - 0.22) * 1.65, 0, 1)],
-      [2.55, 1 - 0.8 * settle],
+      [4.35, 0.75],
+      [2.55, 1],
       [1.39, 0],
     ]) {
-      const z = depth - travel;
+      const z = depth;
       if (z < 0.34) continue;
       const a = (unit * rw) / z,
         b = (unit * rh) / z;
@@ -252,8 +224,60 @@ function setupTunnel(section) {
     lamp.addColorStop(1, "#65d8d700");
     ctx.fillStyle = lamp;
     ctx.fillRect(cx - halfW, cy - halfW, halfW * 2, halfW * 2);
+  }
+  let progress = null;
+  let lastFrame = 0;
+  function render() {
+    frame = 0;
+    const rect = section.getBoundingClientRect();
+    if (!visible) return;
+    const target = motion.matches
+      ? clamp(-rect.top / Math.max(1, rect.height - h), 0, 1)
+      : 0;
+    const now = performance.now();
+    const elapsed = Math.min(32, now - lastFrame);
+    lastFrame = now;
+    if (progress === null || !portal.matches || Math.abs(target - progress) > 0.65) progress = target;
+    else progress += (target - progress) * (1 - Math.exp(-elapsed / 48));
+    if (Math.abs(target - progress) < 0.0005) progress = target;
+    const p = progress;
+    const entrance = motion.matches
+      ? clamp((performance.now() - enteredAt) / 950, 0, 1)
+      : 1;
+    const settle = Math.pow(1 - entrance, 3);
+    px += (tx - px) * 0.2;
+    py += (ty - py) * 0.2;
+    const cx = w * (0.5 + px * 0.036),
+      cy = h * (0.32 + p * 0.17 + py * 0.028);
+    const unit = Math.min(w * 0.81, h * 1.12),
+      zoom = 1.1 + p * p * 1.35 + p * 0.35;
+    if (portal.matches) {
+      // Project the real section into the copper gate, then release it into normal flow.
+      const t = clamp((p - 0.29) / 0.71, 0, 1);
+      const ease = t * t * (3 - 2 * t);
+      const depth = 4.35 / zoom;
+      const gateWidth = 2 * unit * 1.08 / depth;
+      const gateHeight = 2 * unit * 0.74 / depth;
+      const fit = gateWidth / w;
+      const scale = fit + (1 - fit) * ease;
+      const x = (cx - w * fit / 2) * (1 - ease);
+      const y = (cy - gateHeight / 2) * (1 - ease);
+      const aperture = (gateHeight * (1 - ease) + h * ease) / scale;
+      const open = clamp(t / 0.24, 0, 1);
+      const shutter = aperture * 0.5 * (1 - open * open * (3 - 2 * open));
+      practice.style.setProperty("--shutter", shutter + "px");
+      practice.style.setProperty("--aperture", aperture + "px");
+      practice.style.setProperty("--rim", (1 - ease) * gateHeight * 0.044 / scale + "px");
+      practice.toggleAttribute("data-concealed", t === 0);
+      practice.style.setProperty("--portal-transform", p >= 1 ? "none" :
+        `translate(${x}px, ${y - Math.max(0, rect.bottom - h)}px) scale(${scale})`);
+      practice.style.setProperty("--portal-opacity", t === 0 ? 0 : 1);
+      practice.toggleAttribute("data-opening", p < 1);
+    }
+    ctx.drawImage(walls, cx - w * 0.5 * zoom, cy - h * 0.32 * zoom,
+      w * zoom, h * zoom);
     const size = Math.min(h * 0.38, w * 0.58),
-      fade = clamp(1 - p * 2.2, 0, 1);
+      fade = clamp(1 - p / 0.27, 0, 1);
     if (fade > 0) {
       ctx.save();
       ctx.globalAlpha = fade;
@@ -267,9 +291,9 @@ function setupTunnel(section) {
       ctx.restore();
     }
     section.style.setProperty("--exit", String(p));
-    section.toggleAttribute("data-away", p > 0.48);
+    section.toggleAttribute("data-away", p >= 0.29);
     canvas.dataset.ready = "true";
-    if (entrance < 1 || Math.abs(tx - px) + Math.abs(ty - py) > 0.001)
+    if (p !== target || entrance < 1 || Math.abs(tx - px) + Math.abs(ty - py) > 0.001)
       schedule();
   }
   function schedule() {
@@ -279,9 +303,11 @@ function setupTunnel(section) {
     w = stage.clientWidth;
     h = stage.clientHeight;
     const dpr = Math.min(devicePixelRatio, 1.6);
+    progress = null;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paintWalls(dpr);
     schedule();
   }
   observePointer(
