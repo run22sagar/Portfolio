@@ -708,3 +708,25 @@
     grid-template-rows: auto minmax(0, 1fr);
   }
 }
+
+@media (min-height: 630px) and (prefers-reduced-motion: no-preference) {
+  .studio-entrance.has-camera + .craft {
+    position: relative;
+    margin-top: -100svh;
+    min-height: 100svh;
+    transform-origin: top left;
+    transform: var(--portal-transform, scale(0));
+    opacity: var(--portal-opacity, 0);
+  }
+  .studio-entrance.has-camera + .craft[data-opening] {
+    clip-path: inset(0 0 max(0px, calc(100% - var(--aperture, 100svh))) round var(--rim, 0px));
+  }
+  .studio-entrance.has-camera + .craft[data-concealed] {
+    pointer-events: none;
+  }
+  .studio-entrance.has-camera + .craft:has(:focus-visible) {
+    transform: none;
+    opacity: 1;
+    clip-path: none;
+  }
+}

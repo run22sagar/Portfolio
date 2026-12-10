@@ -93,6 +93,8 @@ function setupTunnel(section) {
     return;
   }
   section.classList.add("has-camera");
+  const practice = section.nextElementSibling;
+  const portal = matchMedia("(min-height: 630px) and (prefers-reduced-motion: no-preference)");
   const nib = makeNib();
   const enteredAt = performance.now();
   let w = 1,
@@ -120,6 +122,26 @@ function setupTunnel(section) {
       cy = h * (0.32 + p * 0.17 + py * 0.028);
     const unit = Math.min(w * 0.81, h * 1.12),
       travel = p * 2.4;
+    if (portal.matches) {
+      // Project the real section into the copper gate, then release it into normal flow.
+      const t = clamp((p - 0.18) / 0.82, 0, 1);
+      const ease = t * t * (3 - 2 * t);
+      const depth = 4.35 - travel;
+      const gateWidth = 2 * unit * 1.08 / depth;
+      const gateHeight = 2 * unit * 0.74 / depth;
+      const fit = gateWidth / w;
+      const scale = fit + (1 - fit) * ease;
+      const x = (cx - w * fit / 2) * (1 - ease);
+      const y = (cy - gateHeight / 2) * (1 - ease);
+      const aperture = (gateHeight * (1 - ease) + h * ease) / scale;
+      practice.style.setProperty("--aperture", aperture + "px");
+      practice.style.setProperty("--rim", (1 - ease) * gateHeight * 0.044 / scale + "px");
+      practice.toggleAttribute("data-concealed", t === 0);
+      practice.style.setProperty("--portal-transform", p >= 1 ? "none" :
+        `translate(${x}px, ${y - (rect.bottom - h)}px) scale(${scale})`);
+      practice.style.setProperty("--portal-opacity", clamp(t * 7, 0, 1));
+      practice.toggleAttribute("data-opening", p < 1);
+    }
     ctx.fillStyle = "#080e10";
     ctx.fillRect(0, 0, w, h);
     const haze = ctx.createRadialGradient(cx, cy, 0, cx, cy, unit * 0.9);
@@ -283,6 +305,12 @@ function setupTunnel(section) {
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) schedule();
+    else if (entry.boundingClientRect.bottom <= 0) {
+      practice.removeAttribute("data-opening");
+      practice.removeAttribute("data-concealed");
+      practice.style.setProperty("--portal-transform", "none");
+      practice.style.setProperty("--portal-opacity", 1);
+    }
   }).observe(section);
   resize();
 }
