@@ -71,7 +71,7 @@
 .studio-copy .button:hover {
   background: #ffc39c;
 }
-@media (min-height: 630px) and (prefers-reduced-motion: no-preference) {
+@media (min-height: 400px) and (prefers-reduced-motion: no-preference) {
   .studio-entrance.has-camera {
     height: 176svh;
   }
@@ -709,7 +709,7 @@
   }
 }
 
-@media (min-height: 630px) and (prefers-reduced-motion: no-preference) {
+@media (min-height: 400px) and (prefers-reduced-motion: no-preference) {
   .studio-entrance.has-camera + .craft {
     position: relative;
     margin-top: -100svh;
@@ -729,4 +729,10 @@
     opacity: 1;
     clip-path: none;
   }
+}
+
+@media (min-height: 400px) and (max-height: 629px) and (prefers-reduced-motion: no-preference) {
+  .studio-entrance.has-camera .studio-pin { min-height: 0; }
+  .studio-copy { bottom: 12%; }
+  .studio-copy h1 { font-size: clamp(2.4rem, 7svh, 3.6rem); }
 }

@@ -94,7 +94,7 @@ function setupTunnel(section) {
   }
   section.classList.add("has-camera");
   const practice = section.nextElementSibling;
-  const portal = matchMedia("(min-height: 630px) and (prefers-reduced-motion: no-preference)");
+  const portal = matchMedia("(min-height: 400px) and (prefers-reduced-motion: no-preference)");
   const nib = makeNib();
   const enteredAt = performance.now();
   let w = 1,
@@ -198,7 +198,8 @@ function setupTunnel(section) {
       const a = (unit * rw) / z,
         b = (unit * rh) / z;
       ctx.beginPath();
-      ctx.roundRect(cx - a, cy - b, 2 * a, 2 * b, Math.min(a, b) * 0.088);
+      if (!ctx.roundRect) ctx.rect(cx - a, cy - b, 2 * a, 2 * b);
+      else ctx.roundRect(cx - a, cy - b, 2 * a, 2 * b, Math.min(a, b) * 0.088);
       ctx.strokeStyle = "#73b8b236";
       ctx.lineWidth = 1;
       if (hot) {
