@@ -1,4 +1,4 @@
-const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+const motion = portfolioMotion("(prefers-reduced-motion: no-preference)");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -128,7 +128,7 @@ function setupReader(track) {
   const rail = track.querySelector(".chapter-rail");
   const links = [...rail.querySelectorAll("a")];
   const chapters = [...track.querySelectorAll(".chapter")];
-  const wide = matchMedia(
+  const wide = portfolioMotion(
     "(min-width: 880px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)",
   );
   let active = -1;

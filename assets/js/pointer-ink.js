@@ -1,5 +1,5 @@
 (() => {
-  const enabled = matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const enabled = portfolioMotion("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
   const ns = "http://www.w3.org/2000/svg";
   const overlay = document.createElementNS(ns, "svg");
   overlay.setAttribute("aria-hidden", "true");

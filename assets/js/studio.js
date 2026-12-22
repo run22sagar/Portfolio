@@ -94,7 +94,7 @@ function setupTunnel(section) {
   }
   section.classList.add("has-camera");
   const practice = section.nextElementSibling;
-  const portal = matchMedia("(min-height: 400px) and (prefers-reduced-motion: no-preference)");
+  const portal = portfolioMotion("(min-height: 400px) and (prefers-reduced-motion: no-preference)");
   const nib = makeNib();
   const enteredAt = performance.now();
   let w = 1,
